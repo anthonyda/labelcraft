@@ -299,7 +299,7 @@ test('adds an archery sticker from the picker', async ({ page }) => {
   )
   await expect(
     dialog.getByRole('group', { name: 'Stickers' }).getByRole('button'),
-  ).toHaveText(['Target', 'Vane', 'Nock'])
+  ).toHaveText(['Target', 'Vane', 'Nock', 'Plunger'])
   await dialog.getByRole('button', { name: 'Solid' }).click()
   await dialog.getByRole('button', { name: 'Nock' }).click()
   await expect(dialog).toBeHidden()

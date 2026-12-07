@@ -13,6 +13,7 @@ describe('stickers', () => {
       'Target',
       'Vane',
       'Nock',
+      'Plunger',
     ])
   })
 
