@@ -85,6 +85,13 @@ const clickerBody = (style: StickerStyle) => {
   return `<g transform="translate(1184 0) rotate(90)">${parts}</g>`
 }
 
+/**
+ * Traced from the user's photo (R32.AC2): bullet point, tip to the left, cut
+ * after the second bulb.
+ */
+const POINT =
+  'M274 0L383 4L391 9L391 16L394 19L575 19L585 22L589 19L634 21L643 18L653 21L861 18L865 22L870 22L877 18L894 21L901 17L913 21L922 18L942 21L950 17L956 17L961 21L972 17L980 17L985 21L995 17L1041 17L1056 24L1057 36L1062 42L1074 41L1101 17L1215 16L1223 22L1226 37L1234 41L1243 39L1267 16L1385 16L1389 19L1389 107L1381 111L1270 111L1243 89L1230 87L1224 106L1216 111L1104 112L1096 110L1074 88L1061 88L1058 91L1056 106L1044 112L996 112L985 109L979 113L972 113L962 109L951 113L938 109L934 112L909 113L865 111L796 114L649 112L644 115L634 112L623 115L394 114L390 128L357 134L260 135L210 131L123 115L64 99L5 75L0 72L0 63L70 36L143 16L218 4Z'
+
 /** A sticker with room around the drawing so outline strokes aren't cut. */
 const make = (
   id: string,
@@ -150,6 +157,7 @@ export const STICKER_CATEGORIES: StickerCategory[] = [
         clickerBody('outline'),
         clickerBody('solid'),
       ),
+      make('point', 'Point', 1389, 135, 8, outlined(POINT, 11), filled(POINT)),
     ],
   },
 ]

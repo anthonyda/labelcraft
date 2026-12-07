@@ -15,6 +15,7 @@ describe('stickers', () => {
       'Nock',
       'Plunger',
       'Clicker',
+      'Point',
     ])
   })
 
