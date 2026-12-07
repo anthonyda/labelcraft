@@ -283,3 +283,31 @@ test('bundled fonts: grouped field, sample, drawn on the label', async ({
     .toBe(true)
   expect(outside).toEqual([])
 })
+
+// R32: archery stickers.
+test('adds an archery sticker from the picker', async ({ page }) => {
+  await openPanel(page, 'Add')
+  await page.getByRole('button', { name: 'Stickers…' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Add a sticker' })
+  await expect(dialog.getByRole('button', { name: 'Archery' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(dialog.getByRole('button', { name: 'Outline' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
+  await expect(
+    dialog.getByRole('group', { name: 'Stickers' }).getByRole('button'),
+  ).toHaveText(['Target', 'Vane', 'Nock'])
+  await dialog.getByRole('button', { name: 'Solid' }).click()
+  await dialog.getByRole('button', { name: 'Nock' }).click()
+  await expect(dialog).toBeHidden()
+  await expect(status(page)).toContainText('3 objects · 1 selected · image at')
+  await openPanel(page, 'Layers')
+  await expect(page.getByText('Nock (solid)').first()).toBeVisible()
+  // One undo step.
+  await openPanel(page, 'Edit')
+  await page.getByRole('button', { name: 'Undo', exact: true }).click()
+  await expect(status(page)).toContainText('2 objects')
+})

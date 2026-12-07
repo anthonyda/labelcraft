@@ -730,6 +730,7 @@ button.toggle-on {
 
 /* The Labels row stays on one line on narrow desktops: icon only. */
 @media (max-width: 999px) {
+  .desktop .narrow-hide,
   .desktop .install-text {
     position: absolute;
     width: 1px;
@@ -749,4 +750,61 @@ button.toggle-on {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+/* Sticker picker (R32.AC1) */
+.sticker-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.sticker-bar .chips,
+.sticker-bar .segmented {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.sticker-bar .chip,
+.sticker-bar .segmented button {
+  border-radius: 999px;
+}
+
+.sticker-bar [aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.sticker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.5rem;
+  max-height: 60vh;
+  overflow: auto;
+  margin-bottom: 0.75rem;
+}
+
+.sticker-grid .sticker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem 0.4rem;
+  min-height: 6.5rem;
+  background: #fff;
+  color: #1a1a1a;
+}
+
+.sticker-grid .sticker img {
+  width: 100%;
+  height: 3.5rem;
+  object-fit: contain;
+}
+
+.sticker-grid .sticker span {
+  font-size: 0.8125rem;
 }
